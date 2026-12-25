@@ -213,7 +213,7 @@ Search uses `LIKE '*word*'` on the text of the newest revision, for the first 3 
 - An accent can be stored as part of its letter or as a character of its own. The server saves and searches text in one form (Unicode NFC), so both find each other.
 - Signs split words: `user_id` is searched as `user` and `id`. Languages without spaces between words only match on whole phrases.
 - Tags are not searched. Use the `tag` input for them.
-- The limit is 3 words because ZCQL takes [five conditions in a WHERE](https://docs.catalyst.zoho.com/en/cloud-scale/help/zcql/where/), and the space and the tag need two.
+- The limit is 3 words because ZCQL takes [five conditions in a WHERE](https://docs.catalyst.zoho.com/en/cloud-scale/help/zcql/where/) by default, and the space and the tag need two.
 - `LIKE` has to look at the notes one by one, so I'd expect it to get slower as a space grows. A space holds 2,000 notes. Saves that overlap can go over that by a few.
 
 ## Things that can catch you out
@@ -226,8 +226,8 @@ Search uses `LIKE '*word*'` on the text of the newest revision, for the first 3 
 - **Check text lengths yourself** before you insert, as `memory.js` does.
 - **A list can shift while an agent pages through it.** If a note changes between two pages, one note can appear twice or be missed. A search can also miss a note that is edited at that very moment.
 - **A deploy replaces the environment variables** with the ones in `app-config.json`. Don't call one `API_KEY`, because Catalyst reserves that name.
-- **A project can be out of AppSail apps.** On 25 December 2026 the test project had five, and a sixth was refused with a 403 about the limit.
-- **A request has 30 seconds.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/).
+- **A project can be out of AppSail apps.** On 25 December 2026 the test project had five, and a sixth was refused with a 403 about the limit. Remove an app, or ask Catalyst support to raise the limit. Remove an app, or ask Catalyst support to raise the limit. Remove an app, or ask Catalyst support to raise the limit.
+- **A request has 30 seconds by default.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/).
 - **AppSail doesn't install packages for you.** The `predeploy` script runs `npm ci` in `appsail/` first.
 
 ## When not to use this
@@ -236,6 +236,10 @@ Search uses `LIKE '*word*'` on the text of the newest revision, for the first 3 
 - You need search by meaning, or tens of thousands of notes.
 - The notes hold secrets, personal data or anything that needs an audit trail.
 - One agent on one machine is enough. A text file in the project is simpler, and you can read it.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

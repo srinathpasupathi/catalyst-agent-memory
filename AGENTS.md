@@ -26,7 +26,7 @@ A stateless remote MCP server on Catalyst AppSail. It stores notes for agents in
 - Always pass the app to the service class, so calls run with the scope you chose: `new Datastore(app)`.
 - `executeZCQLQuery` returns rows wrapped by table name. Numbers in them are strings.
 - ZCQL has no bound parameters. Every value must fit a pattern in `SAFE`. The `LIKE` wildcard is `*`.
-- ZCQL takes five conditions in a WHERE. `find` uses all of them.
+- ZCQL takes five conditions in a WHERE by default. `find` uses all of them.
 - `=` ignores upper and lower case, unique columns do not. So space names, tags and IDs are lower case only.
 - `LIKE` sees a letter with a built-in accent and a letter followed by an accent as different text. `memory.js` turns both notes and searches into NFC.
 - `LIMIT` starts at 1. One DELETE can leave rows behind, so repeat it until a SELECT finds none.
@@ -45,3 +45,7 @@ A stateless remote MCP server on Catalyst AppSail. It stores notes for agents in
 - `describeError`. Logging a whole SDK error can log request headers with tokens.
 - The warnings in `mcp-server.js`. Notes are untrusted text.
 - Never commit `appsail/app-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

@@ -226,7 +226,7 @@ Search uses `LIKE '*word*'` on the text of the newest revision, for the first 3 
 - **Check text lengths yourself** before you insert, as `memory.js` does.
 - **A list can shift while an agent pages through it.** If a note changes between two pages, one note can appear twice or be missed. A search can also miss a note that is edited at that very moment.
 - **A deploy replaces the environment variables** with the ones in `app-config.json`. Don't call one `API_KEY`, because Catalyst reserves that name.
-- **A project can be out of AppSail apps.** On 25 December 2026 the test project had five, and a sixth was refused with a 403 about the limit. Remove an app, or ask Catalyst support to raise the limit. Remove an app, or ask Catalyst support to raise the limit. Remove an app, or ask Catalyst support to raise the limit.
+- **A project can be out of AppSail apps.** On 25 December 2026 the test project had five, and a sixth was refused with a 403 about the limit. Remove an app, or ask Catalyst support to raise the limit.
 - **A request has 30 seconds by default.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/).
 - **AppSail doesn't install packages for you.** The `predeploy` script runs `npm ci` in `appsail/` first.
 

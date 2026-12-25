@@ -1,0 +1,12 @@
+{
+  "command": "node index.js",
+  "build_path": "./",
+  "stack": "node24",
+  "memory": 512,
+  "env_variables": {
+    "MEMORY_SPACES": "replace-with-the-lines-from-npm-run-new-space"
+  },
+  "scripts": {
+    "predeploy": "npm ci --omit=dev"
+  }
+}

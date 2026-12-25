@@ -1,0 +1,15 @@
+{
+  "name": "catalyst-agent-memory",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix appsail",
+    "test": "node --test test/*.test.js",
+    "new-space": "node scripts/new-space.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

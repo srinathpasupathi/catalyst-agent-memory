@@ -1,4 +1,4 @@
-# Agent memory: a remote MCP server for long-term notes
+# Agent memory on Catalyst by Zoho: a remote MCP server for long-term notes
 
 A remote MCP server that gives coding agents and assistants long-term memory, running on [Catalyst by Zoho](https://catalyst.zoho.com/).
 An agent saves short notes with tags, and finds them again in a later session, on another machine or from another client.
@@ -236,6 +236,15 @@ Search uses `LIKE '*word*'` on the text of the newest revision, for the first 3 
 - You need search by meaning, or tens of thousands of notes.
 - The notes hold secrets, personal data or anything that needs an audit trail.
 - One agent on one machine is enough. A text file in the project is simpler, and you can read it.
+
+## Related examples
+
+- [catalyst-mcp-server-starter](https://github.com/srinathpasupathi/catalyst-mcp-server-starter): host a remote MCP server
+- [catalyst-ai-support-triage](https://github.com/srinathpasupathi/catalyst-ai-support-triage): sort support messages with Claude and fall back to a person
+- [catalyst-docs-qa](https://github.com/srinathpasupathi/catalyst-docs-qa): answer questions from your own documents, with checked citations
+- [catalyst-document-archive](https://github.com/srinathpasupathi/catalyst-document-archive): scan documents and find them by the words in them
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 

@@ -5,6 +5,8 @@ An agent saves short notes with tags, and finds them again in a later session, o
 
 I work on Catalyst at Zoho. This is my own example, not an official Zoho product.
 
+**About Catalyst by Zoho:** it is an [agent-ready, full-stack cloud](https://catalyst.zoho.com/). One project brings front-end hosting, functions, app hosting, databases, file storage, sign-in, jobs, events and AI services. Coding agents can work with it through [agent skills](https://catalyst.zoho.com/catalyst-agent-skills.html), an [MCP server](https://docs.catalyst.zoho.com/en/ai-toolkit/catalyst-mcp-server/overview/) and a [CLI mode without prompts](https://docs.catalyst.zoho.com/en/ai-toolkit/ni-cli/motivation/).
+
 > **Saved notes are untrusted text.** An agent that reads a note later may follow instructions hidden in it. Read [Notes can attack the agent that reads them](#notes-can-attack-the-agent-that-reads-them) before you use this. Never store passwords, tokens, keys or personal data in it.
 
 ## Status
